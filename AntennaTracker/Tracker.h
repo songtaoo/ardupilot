@@ -60,6 +60,7 @@ public:
     friend class GCS_MAVLINK_Tracker;
     friend class GCS_Tracker;
     friend class Parameters;
+    friend class AP_Arming_Tracker;
     friend class ModeAuto;
     friend class ModeGuided;
     friend class Mode;
@@ -212,6 +213,10 @@ private:
     void update_tracker_position();
     void update_bearing_and_distance();
     void update_tracking(void);
+#if AP_AEROGUARD_RX_ENABLED
+    void aeroguard_receive();
+    bool aeroguard_pointing();
+#endif
     void tracking_update_position(const mavlink_global_position_int_t &msg);
     void tracking_update_pressure(const mavlink_scaled_pressure_t &msg);
     void tracking_manual_control(const mavlink_manual_control_t &msg);

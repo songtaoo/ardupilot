@@ -1,6 +1,10 @@
 //
 #pragma once
 
+#ifndef AP_AEROGUARD_RX_ENABLED
+#define AP_AEROGUARD_RX_ENABLED (HAL_LOGGING_ENABLED && APJ_BOARD_ID == 5801)
+#endif
+
 #include "defines.h"
 
 #ifndef MAV_SYSTEM_ID

@@ -511,6 +511,24 @@ const AP_Param::Info Tracker::var_info[] = {
     // @Path: ../libraries/AP_Vehicle/AP_Vehicle.cpp
     PARAM_VEHICLE_INFO,
 
+#if AP_AEROGUARD_RX_ENABLED
+    // @Param: AG_AUTO
+    // @DisplayName: AeroGuard AUTO source
+    // @Description: In AUTO follow only a unique selected track with the specified coordinate reference. Requires a moving AHRS aligned with the camera. Mode 3 uses radar-relative XYZ and takes the first stable startup yaw as radar zero. Hold the camera aligned with radar forward until the zero is reported.
+    // @Values: 0:Standard tracker,1:North referenced XYZ,2:Radar referenced XYZ,3:Radar XYZ with startup yaw
+    // @User: Advanced
+    GSCALAR(ag_auto, "AG_AUTO", 0),
+
+    // @Param: AG_HEADING
+    // @DisplayName: Radar zero heading
+    // @Description: Clockwise bearing of radar positive Y in the tracker AHRS reference. Set before using AG_AUTO 2. Minus one inhibits mode 2. Ignored in mode 3.
+    // @Units: deg
+    // @Range: -1 359.99
+    // @Increment: 0.01
+    // @User: Advanced
+    GSCALAR(ag_heading, "AG_HEADING", -1),
+#endif
+
 #if HAL_NAVEKF2_AVAILABLE
     // @Group: EK2_
     // @Path: ../libraries/AP_NavEKF2/AP_NavEKF2.cpp

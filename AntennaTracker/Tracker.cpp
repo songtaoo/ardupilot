@@ -63,6 +63,9 @@ const AP_Scheduler::Task Tracker::scheduler_tasks[] = {
 #endif
     SCHED_TASK_CLASS(AP_InertialSensor, &tracker.ins,       periodic,       50,   50, 70),
     SCHED_TASK(one_second_loop,         1,   3900, 80),
+#if AP_AEROGUARD_RX_ENABLED
+    SCHED_TASK(aeroguard_receive,      50,    1000, 85),
+#endif
     SCHED_TASK(stats_update,            1,    200, 90),
 };
 

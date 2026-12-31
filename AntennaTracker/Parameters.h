@@ -130,6 +130,8 @@ public:
         k_param_NavEKF2,
         k_param_NavEKF3,
 
+        k_param_ag_auto = 233,
+        k_param_ag_heading,
         k_param_logger = 253, // 253 - Logging Group
 
         k_param_vehicle = 257, // vehicle common block of parameters
@@ -170,6 +172,10 @@ public:
     AP_Int8  initial_mode;
     AP_Int8 disarm_pwm;
     AP_Int8 auto_opts;
+#if AP_AEROGUARD_RX_ENABLED
+    AP_Int8 ag_auto;
+    AP_Float ag_heading;
+#endif
 
     // Waypoints
     //

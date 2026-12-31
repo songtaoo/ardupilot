@@ -10,5 +10,8 @@ public:
     friend class Tracker;
 
 private:
+#if AP_GPS_ENABLED && AP_AEROGUARD_RX_ENABLED
+    bool gps_checks(bool report) override;
+#endif
 
 };
